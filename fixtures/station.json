@@ -1,0 +1,162 @@
+{
+  "parameters": {
+    "radio": {
+      "one": 1,
+      "common": [
+        21,
+        45
+      ],
+      "confirmUse": 17,
+      "inspectionUse": 16
+    },
+    "alternative": {
+      "wiredAt": 39,
+      "replyMin": 5
+    },
+    "calls": {
+      "old": {
+        "latest": 48,
+        "ready": 21
+      },
+      "inspection": {
+        "ideal": 28,
+        "latest": 65
+      }
+    },
+    "audio": {
+      "sequenceMod": 65536,
+      "requireConfidence": 0.9
+    },
+    "recovery": {
+      "channels": [
+        "local",
+        "reserve",
+        "wired"
+      ],
+      "observedCrc": false,
+      "routeConfirmation": "receiver-to-service"
+    },
+    "handover": {
+      "needsReadback": [
+        "bay",
+        "action",
+        "scope"
+      ],
+      "canHoldPrior": true,
+      "confirmationDeadline": 48
+    }
+  },
+  "devices": [
+    [
+      "legacy",
+      "line",
+      4
+    ],
+    [
+      "modern",
+      "binary",
+      10
+    ],
+    [
+      "pedal",
+      "udp",
+      7
+    ],
+    [
+      "service",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      4,
+      "pedal",
+      "pawl",
+      {
+        "pedal": "p1",
+        "handset": "h1",
+        "active": true,
+        "at": 4
+      }
+    ],
+    [
+      6,
+      "legacy",
+      "talk",
+      {
+        "handset": "h1",
+        "boot": 4,
+        "room": "west",
+        "chain": "c1",
+        "seq": 65535,
+        "codec": "pcm16",
+        "pcm": "AAAAAA=="
+      }
+    ],
+    [
+      7,
+      "legacy",
+      "talk",
+      {
+        "handset": "h1",
+        "boot": 4,
+        "room": "west",
+        "chain": "c1",
+        "seq": 0,
+        "codec": "pcm16",
+        "pcm": "AAELBA=="
+      }
+    ],
+    [
+      12,
+      "modern",
+      "audible",
+      {
+        "receiver": "h2",
+        "chain": "c1",
+        "from": 5,
+        "to": 9,
+        "confidence": 0.7,
+        "stated": "maybe-12"
+      }
+    ],
+    [
+      17,
+      "service",
+      "service",
+      {
+        "bay": "west",
+        "call": "c1",
+        "device": "bench3",
+        "reason": "sync",
+        "phase": "pending"
+      }
+    ],
+    [
+      21,
+      "service",
+      "service",
+      {
+        "bay": "east",
+        "call": "r22",
+        "device": "bench7",
+        "reason": "check-request",
+        "phase": "held"
+      }
+    ],
+    [
+      34,
+      "modern",
+      "audible",
+      {
+        "receiver": "h2",
+        "chain": "c1",
+        "from": 9,
+        "to": 11,
+        "confidence": 0.95,
+        "stated": "west-bench3"
+      }
+    ]
+  ]
+}
